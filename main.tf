@@ -7,5 +7,15 @@ resource "azurerm_dns_ptr_record" "dns_ptr_records" {
   ttl                 = each.value.ttl
   zone_name           = each.value.zone_name
   tags                = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
